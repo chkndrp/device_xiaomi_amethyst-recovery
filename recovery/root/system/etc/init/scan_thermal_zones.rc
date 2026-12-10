@@ -1,0 +1,16 @@
+# Copyright (C) 2026 chkndrp
+# SPDX-License-Identifier: GPL-3.0-only
+
+service scan_thermal_zones /system/bin/scan_thermal_zones.sh
+    user root
+    group root
+    priority -5
+    ioprio rt 5
+    seclabel u:r:recovery:s0
+    task_profiles CPUSET_SP_TOP_APP
+    oneshot
+    disabled
+
+on property:twrp.modules.loaded=true
+    wait /sys/class/thermal
+    start scan_thermal_zones
