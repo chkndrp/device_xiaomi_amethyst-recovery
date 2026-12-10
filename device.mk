@@ -124,7 +124,7 @@ TW_LOAD_VENDOR_MODULES  += si_haptic.ko qti_battery_charger.ko camera.ko stm_st5
 
 # TWRP - Paths
 TW_CUSTOM_CPU_TEMP_PATH := \
-    "/sys/class/thermal/thermal_zone2/temp"
+    "/opt/cpu_temp"
 
 TW_BRIGHTNESS_PATH := \
     "/sys/class/backlight/panel0-backlight/brightness"
