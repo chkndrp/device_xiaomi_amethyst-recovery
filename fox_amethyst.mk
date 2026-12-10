@@ -21,7 +21,7 @@ OF_OPTIONS_LIST_NUM := 9
 OF_QUICK_BACKUP_LIST := /boot;/persist_image;
 
 # Flashlight & LEDs
-OF_FL_PATH1	:= /tmp/of_torch
+OF_FL_PATH1	:= /opt/torch
 OF_USE_GREEN_LED := 0
 
 # Security (Disables MTP & ADB during password prompt)

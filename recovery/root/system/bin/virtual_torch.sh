@@ -8,17 +8,15 @@
 # This workaround creates a virtual torch brightness control node that 
 # handles this extra step for OrangeFox, and makes the flashlight feature work.
 
-BRIGHTNESS_LEVEL=430
-VIRTUAL_TORCH_DIR=/tmp/of_torch
+VIRTUAL_TORCH_DIR=/opt/torch
+MAX_NODE=$VIRTUAL_TORCH_DIR/max_brightness
 CONTROL_NODE=$VIRTUAL_TORCH_DIR/brightness
+
+BRIGHTNESS_LEVEL=430
 PREVIOUS_VAL=-1
 
-rm -rf $VIRTUAL_TORCH_DIR
-mkdir -p $VIRTUAL_TORCH_DIR
-echo 0 > $CONTROL_NODE
-
+chmod 444 $MAX_NODE
 chmod 666 $CONTROL_NODE
-echo $BRIGHTNESS_LEVEL > $VIRTUAL_TORCH_DIR/max_brightness
 
 while sleep 0.1; 
     do
