@@ -24,6 +24,9 @@ OF_QUICK_BACKUP_LIST := /boot;/persist_image;
 OF_FL_PATH1	:= /opt/torch
 OF_USE_GREEN_LED := 0
 
+# Haptic durations
+OF_VIBRATION_DEFAULTS := 3,3,500
+
 # Security (Disables MTP & ADB during password prompt)
 OF_ADVANCED_SECURITY := 1
 
