@@ -11,4 +11,5 @@ service virtual_torch /system/bin/virtual_torch.sh
 
 on property:twrp.modules.loaded=true
     wait /sys/class/leds/led:switch_0
+    wait /sys/class/leds/led:torch_0
     start virtual_torch
