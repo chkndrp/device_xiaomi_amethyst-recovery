@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 LOGMSG() {
-	echo "I:$1" >> /tmp/recovery.log;
+	echo "I:[PRE-ROM-FLASH] $1" >> /tmp/recovery.log;
 }
 
 do_prop_prep() {
