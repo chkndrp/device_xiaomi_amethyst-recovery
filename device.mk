@@ -88,9 +88,6 @@ AB_OTA_POSTINSTALL_CONFIG += \
 PRODUCT_EXTRA_RECOVERY_KEYS += \
     vendor/recovery/security/miui
 
-PRODUCT_SOONG_NAMESPACES += \
-	vendor/qcom/opensource/commonsys-intf/display
-
 # TWRP - Specifics
 TW_THEME                := portrait_hdpi
 TW_DEFAULT_LANGUAGE     := en
