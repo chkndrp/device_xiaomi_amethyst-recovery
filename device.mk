@@ -37,11 +37,6 @@ PRODUCT_PACKAGES += \
     otapreopt_script \
     checkpoint_gc
 
-# WLAN related binaries may expect configuration to be elsewhere
-BOARD_ROOT_EXTRA_SYMLINKS += \
-    /vendor/etc/wifi/qca6750/WCNSS_qcom_cfg.ini:/vendor/firmware/wlan/qca_cld/qca6750/WCNSS_qcom_cfg.ini \
-    /vendor/etc/wifi/qca6750/WCNSS_qcom_cfg.ini:/odm/firmware/wlan/qca_cld/qca6750/WCNSS_qcom_cfg.ini
-
 # API
 PRODUCT_SHIPPING_API_LEVEL  := 34
 PRODUCT_TARGET_VNDK_VERSION := 34
