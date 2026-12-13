@@ -27,8 +27,9 @@ OF_USE_GREEN_LED := 0
 # Haptic durations
 OF_VIBRATION_DEFAULTS := 12,12,500
 
-# Security (Disables MTP & ADB during password prompt)
+# Security
 OF_ADVANCED_SECURITY := 1
+OF_ENABLE_FRP_ADDON := 1
 
 # A/B partitioning
 OF_VAB_ORS_WIPE_DATA_IS_FORMAT := 1
@@ -46,9 +47,6 @@ OF_FORCE_DATA_FORMAT_F2FS := 1
 OF_UNBIND_SDCARD_F2FS := 1
 OF_FORCE_CASEFOLDING := 1
 OF_USE_DMCTL := 1
-
-# Enable the FRP reset addon
-OF_ENABLE_FRP_ADDON := 1
 
 # This device uses AIDL boot service
 OF_USE_AIDL_BOOT_CONTROL := 1

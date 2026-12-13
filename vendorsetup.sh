@@ -99,6 +99,9 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ];
     export FOX_BASH_TO_SYSTEM_BIN=1
     export FOX_REPLACE_TOOLBOX_GETPROP=1
 
+    # Display
+    export FOX_NO_BLANK_DT2W=1
+
     # Settings/Data storage locations
     export FOX_SETTINGS_ROOT_DIRECTORY="/data/recovery"
     export FOX_MISCELLANEOUS_ROOT_DIRECTORY="/sdcard"
@@ -107,7 +110,6 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ];
     # Addons
     export FOX_ENABLE_APP_MANAGER=1
     export FOX_DELETE_AROMAFM=1
-    export FOX_NO_BLANK_DT2W=1
 
     # Magisk / KernelSU(-Next) / SukiSU support
     export FOX_ENABLE_KERNELSU_SUPPORT=1
