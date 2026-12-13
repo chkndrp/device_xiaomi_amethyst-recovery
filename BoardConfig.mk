@@ -88,6 +88,11 @@ $(foreach p, $(BOARD_PARTITION_LIST), $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE :=
 $(foreach p, $(BOARD_PARTITION_LIST), $(eval TARGET_COPY_OUT_$(p) := $(call to-lower, $(p))))
 $(foreach p, $(filter-out SYSTEM, $(BOARD_PARTITION_LIST)), $(eval BOARD_USES_$(p)IMAGE := true))
 
+# Some vendor HALs expect firmware to be elsewhere
+BOARD_ROOT_EXTRA_SYMLINKS += \
+    /odm:/vendor/odm \
+    /odm/firmware:/odm/firmware/p16u
+
 # WLAN
 BOARD_WLAN_DEVICE := qcwcn
 WIFI_DRIVER_DEFAULT := qca_cld3

@@ -4,27 +4,27 @@
 
 DEVICE_PATH := device/xiaomi/amethyst
 
-# Configure Virtual A/B
+# Configure Virtual A/B OTA with XOR compression
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression_with_xor.mk)
 
-# Enable updating of APEXes
+# Configure emulated storage and filesystem options
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# Enable updatable APEX support
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 # Enable developer GSI keys
 $(call inherit-product, $(SRC_TARGET_DIR)/product/developer_gsi_keys.mk)
 
-# Configure emulated_storage.mk
-$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
-
 # OTA assert, _global suffix is for ROM compatibility
 TARGET_OTA_ASSERT_DEVICE := amethyst,amethyst_global
 
-# FastbootD support
+# Userspace FastbootD support
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
 
-# Update engine
+# Update engine / OTA
 PRODUCT_PACKAGES += \
     update_engine \
     update_engine_sideload \
@@ -36,11 +36,6 @@ PRODUCT_PACKAGES_DEBUG += \
 PRODUCT_PACKAGES += \
     otapreopt_script \
     checkpoint_gc
-
-# Some vendor HALs expect firmware to be elsewhere
-BOARD_ROOT_EXTRA_SYMLINKS += \
-    /odm:/vendor/odm \
-    /odm/firmware:/odm/firmware/p16u
 
 # WLAN related binaries may expect configuration to be elsewhere
 BOARD_ROOT_EXTRA_SYMLINKS += \
@@ -60,7 +55,7 @@ PRODUCT_BUILD_SUPER_PARTITION  := false
 # No Micro SDCard
 PRODUCT_CHARACTERISTICS := nosdcard
 
-# Virtual A/B
+# (Virtual) A/B
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS += \
     boot \
@@ -90,6 +85,7 @@ AB_OTA_POSTINSTALL_CONFIG += \
     FILESYSTEM_TYPE_vendor=erofs \
     POSTINSTALL_OPTIONAL_vendor=true
 
+# OTA signature verification
 PRODUCT_EXTRA_RECOVERY_KEYS += \
     vendor/recovery/security/miui
 
